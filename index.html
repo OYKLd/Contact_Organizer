@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Carnet d'Adresses</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <h1 class="logo">
+                <span class="logo-text">Carnet d'Adresses</span>
+            </h1>
+            <div class="header-stats">
+                <span id="contact-count">0 contacts</span>
+                <span id="favorite-count">0 favoris</span>
+            </div>
+        </div>
+    </header>
+
+    <main class="main">
+        <div class="container">
+            <!-- Section Recherche et Filtres -->
+            <section class="search-section">
+                <div class="search-container">
+                    <div class="search-input-wrapper">
+                        <input 
+                            type="text" 
+                            id="search-input" 
+                            placeholder="Rechercher un contact..."
+                            class="search-input"
+                        >
+                        <button id="clear-search" class="clear-search-btn" style="display: none;">✕</button>
+                    </div>
+                    <div class="filter-controls">
+                        <select id="sort-select" class="sort-select">
+                            <option value="name-asc">Nom (A-Z)</option>
+                            <option value="name-desc">Nom (Z-A)</option>
+                            <option value="date-desc">Plus récent</option>
+                            <option value="date-asc">Plus ancien</option>
+                            <option value="favorites">Favoris d'abord</option>
+                        </select>
+                        <select id="group-filter" class="group-filter">
+                            <option value="all">Tous les groupes</option>
+                            <option value="famille">Famille</option>
+                            <option value="travail">Travail</option>
+                            <option value="amis">Amis</option>
+                            <option value="eglise">Eglise</option>
+                            <option value="ecole">Ecole</option>
+                        </select>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section Formulaire -->
+            <section class="form-section">
+                <div class="form-container">
+                    <h2 class="form-title">
+                        <span id="form-mode-text">Ajouter un contact</span>
+                    </h2>
+                    <form id="contact-form" class="contact-form">
+                        <input type="hidden" id="contact-id" value="">
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="name" class="form-label">Nom *</label>
+                                <input 
+                                    type="text" 
+                                    id="name" 
+                                    name="name" 
+                                    required
+                                    class="form-input"
+                                    placeholder="Lydie Ouattara"
+                                >
+                            </div>
+                            <div class="form-group">
+                                <label for="phone" class="form-label">Téléphone *</label>
+                                <input 
+                                    type="tel" 
+                                    id="phone" 
+                                    name="phone" 
+                                    required
+                                    class="form-input"
+                                    placeholder="06 12 34 56 78"
+                                >
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="email" class="form-label">Email</label>
+                                <input 
+                                    type="email" 
+                                    id="email" 
+                                    name="email"
+                                    class="form-input"
+                                    placeholder="lydie.ouattara@gmail.com"
+                                >
+                            </div>
+                            <div class="form-group">
+                                <label for="group" class="form-label">Groupe</label>
+                                <select id="group" name="group" class="form-select">
+                                    <option value="autre">Autre</option>
+                                    <option value="famille">Famille</option>
+                                    <option value="travail">Travail</option>
+                                    <option value="amis">Amis</option>
+                                    <option value="eglise">Eglise</option>
+                                    <option value="ecole">Ecole</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="photo" class="form-label">Photo URL</label>
+                                <input 
+                                    type="url" 
+                                    id="photo" 
+                                    name="photo"
+                                    class="form-input"
+                                    placeholder="https://example.com/photo.jpg"
+                                >
+                            </div>
+                            <div class="form-group">
+                                <label for="favorite" class="form-label">
+                                    <input type="checkbox" id="favorite" name="favorite" class="form-checkbox">
+                                    <span class="checkbox-label">Favori</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="form-actions">
+                            <button type="submit" id="submit-btn" class="btn btn-primary">
+                                <span class="btn-text">Ajouter</span>
+                            </button>
+                            <button type="button" id="cancel-btn" class="btn btn-secondary" style="display: none;">
+                                <span class="btn-text">Annuler</span>
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </section>
+
+            <!-- Section Liste des Contacts -->
+            <section class="contacts-section">
+                <div class="contacts-header">
+                    <h2 class="contacts-title">Liste des contacts</h2>
+                    <div class="view-toggle">
+                        <button id="grid-view" class="view-btn active" title="Vue grille">
+                            Grille
+                        </button>
+                        <button id="list-view" class="view-btn" title="Vue liste">
+                            Liste
+                        </button>
+                    </div>
+                </div>
+                
+                <div id="contacts-container" class="contacts-container grid-view">
+                    <!-- Les contacts seront ajoutés dynamiquement ici -->
+                </div>
+
+                <div id="no-contacts" class="no-contacts" style="display: none;">
+                    <h3>Aucun contact trouvé</h3>
+                    <p>Commencez par ajouter votre premier contact !</p>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <div id="delete-modal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <h3>Confirmer la suppression</h3>
+            <p>Êtes-vous sûr de vouloir supprimer ce contact ?</p>
+            <div class="modal-actions">
+                <button id="confirm-delete" class="btn btn-danger">Supprimer</button>
+                <button id="cancel-delete" class="btn btn-secondary">Annuler</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="toast-container" class="toast-container"></div>
+
+    <script src="app.js"></script>
+</body>
+</html>
